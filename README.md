@@ -8,9 +8,9 @@ Authors: Hongrui Chen∗, Kittipong Thiamchaiboonthawee∗, Zhen Wei, Amin Heyra
 
 OAT3D generates a 3D material-density field from a design domain, supports, applied forces, and target volume fraction. Each seed produces a candidate on the native voxel grid. The repository includes 50 example boundary conditions.
 
-![Five paired topologies, OAT3D above SIMP/PGD](figures/topology-comparison.png)
+![Five generated structures resembling O, A, T, 3, and D](figures/topology-comparison.png)
 
-Five test problems share the same camera and scale within each column. The upper row shows the raw OAT3D decoder output at seed 0. The lower row shows the corresponding ground-truth SIMP/PGD densities. Both surfaces use an isovalue of 0.30.
+Five OAT3D test-set predictions were selected for their resemblance to the characters in the model name. The surfaces are rendered at a density isovalue of 0.30, with each view rotated 10° to show depth. Red arrows indicate applied loads. Blue points mark fixed nodes on A, T, and D.
 
 ## Generate a topology
 
@@ -49,7 +49,7 @@ python generate.py --raw --weights weights --out outputs/raw --case \
 python plot_topology.py compare --predictions outputs/raw --out outputs/comparison.png
 ```
 
-The five case IDs appear in the same left-to-right order as the figure. The comparison command pairs fresh predictions with the included SIMP/PGD reference images. To render directly from reference densities, pass `--references DATASET_ROOT` with archives arranged as `<first-two-hex-digits>/<case-id>_topo.npz`, each containing a native XYZ array named `topo`.
+The comparison command pairs fresh predictions for these five example cases with the included SIMP/PGD reference images. To render directly from reference densities, pass `--references DATASET_ROOT` with archives arranged as `<first-two-hex-digits>/<case-id>_topo.npz`, each containing a native XYZ array named `topo`.
 
 Use `single` to plot any generated density. Add `--boundary examples/<case-id>.npz` to show fixed nodes and force arrows.
 
